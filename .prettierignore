@@ -1,0 +1,30 @@
+# Build output and dependencies
+node_modules/
+dist/
+.expo/
+.expo-export-check/
+admin/dist/
+admin/node_modules/
+android/
+ios/
+
+# Generated
+expo-env.d.ts
+package-lock.json
+admin/package-lock.json
+
+# Expo rewrites tsconfig.json's `include` (and reformats it) every time
+# the dev server starts, so formatting it here only causes a spurious
+# format:check failure on the next `expo start`.
+tsconfig.json
+
+# SQL is formatted by hand: the alignment in the migrations is
+# deliberate and Prettier has no SQL parser anyway.
+supabase/migrations/
+supabase/seed.sql
+
+# Binary and assets
+assets/
+*.png
+*.jpg
+*.ttf
