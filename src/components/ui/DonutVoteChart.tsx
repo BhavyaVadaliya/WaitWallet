@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import Svg, { Circle, G } from 'react-native-svg';
+import Svg, { Circle } from 'react-native-svg';
 import { Users } from 'lucide-react-native';
 
 import { Text } from '@/components/ui/Text';
@@ -30,30 +30,33 @@ export function DonutVoteChart({ buy, wait, size = 180, strokeWidth = 18 }: Donu
   return (
     <View style={styles.container}>
       <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-        <Svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
-          <G rotation="-90" origin={`${size / 2}, ${size / 2}`}>
-            {/* Background / WAIT ring */}
-            <Circle
-              cx={size / 2}
-              cy={size / 2}
-              r={radius}
-              stroke={theme.colors.wait}
-              strokeWidth={strokeWidth}
-              fill="transparent"
-            />
-            {/* BUY arc on top */}
-            <Circle
-              cx={size / 2}
-              cy={size / 2}
-              r={radius}
-              stroke={theme.colors.buy}
-              strokeWidth={strokeWidth}
-              strokeDasharray={`${buyLength} ${circumference}`}
-              strokeDashoffset={0}
-              strokeLinecap="round"
-              fill="transparent"
-            />
-          </G>
+        <Svg
+          width={size}
+          height={size}
+          viewBox={`0 0 ${size} ${size}`}
+          style={{ transform: [{ rotate: '-90deg' }] }}
+        >
+          {/* Background / WAIT ring */}
+          <Circle
+            cx={size / 2}
+            cy={size / 2}
+            r={radius}
+            stroke={theme.colors.wait}
+            strokeWidth={strokeWidth}
+            fill="transparent"
+          />
+          {/* BUY arc on top */}
+          <Circle
+            cx={size / 2}
+            cy={size / 2}
+            r={radius}
+            stroke={theme.colors.buy}
+            strokeWidth={strokeWidth}
+            strokeDasharray={`${buyLength} ${circumference}`}
+            strokeDashoffset={0}
+            strokeLinecap="round"
+            fill="transparent"
+          />
         </Svg>
 
         {/* Center Icon / Summary */}
