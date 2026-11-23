@@ -28,8 +28,10 @@ The entire mobile application has been visually redesigned based on the Option 2
   - Price Guessing Game (`app/games/*`)
   - Tab Bar navigation with elevated center `(+)` Ask button
 - Standalone Android APK built via EAS:
-  - Download: https://expo.dev/artifacts/eas/cPfT9BsatUTLMnpUsr_tlBJfmJJOjM6W7_EqLBWzb5A.apk
-  - Build ID: `590d5c91-b468-4deb-840c-96865c8f036c` (Status: finished)
+  - Latest Redesigned APK (Commit `7a0f663`): https://expo.dev/artifacts/eas/9SVCr0v8m7oIHhArRiSuTjmpnM4N-2YFFjBaqEyoUGk.apk
+  - Build ID: `82acac99-4f88-41dd-8fe7-664f1ded4478` (Status: finished)
+  - Build Logs: https://expo.dev/accounts/beastbhavu/projects/waitwallet/builds/82acac99-4f88-41dd-8fe7-664f1ded4478
+  - Prior Pre-Redesign Build ID (Deprecated): `590d5c91-b468-4deb-840c-96865c8f036c` (built before UI redesign)
 
 ---
 
