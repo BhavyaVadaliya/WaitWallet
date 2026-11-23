@@ -158,12 +158,14 @@ npx expo export -p android # Export Android Hermes bundle
 
 - **Build Profile**: `preview` configured in `eas.json` with `android.buildType: "apk"` (standalone installable APK, not an App Bundle).
 - **EAS Project**: `@beastbhavu/waitwallet` (Project ID: `fcfb085f-6cd1-4bbf-b71a-5d138f168d4c`).
-- **Latest Redesigned Build ID**: `82acac99-4f88-41dd-8fe7-664f1ded4478`
-- **Commit**: `7a0f66311fba9476caaa575e31d6fc728eb604dd` (Includes complete Option 28 Iris & Coral UI redesign)
+- **Latest Redesigned Build ID**: `9416170c-36e9-439c-b9c4-6852a237ef07`
+- **Commit**: `9ea46ac830f2017f60944c0bb8aeae23bfed1649` (Complete Option 28 Gemini reference UI redesign across all 3 specifications)
 - **Build Status**: ✅ Finished successfully (`finished`).
-- **Build Logs & QR Code**: [https://expo.dev/accounts/beastbhavu/projects/waitwallet/builds/82acac99-4f88-41dd-8fe7-664f1ded4478](https://expo.dev/accounts/beastbhavu/projects/waitwallet/builds/82acac99-4f88-41dd-8fe7-664f1ded4478)
-- **Direct Redesigned APK Download**: [https://expo.dev/artifacts/eas/9SVCr0v8m7oIHhArRiSuTjmpnM4N-2YFFjBaqEyoUGk.apk](https://expo.dev/artifacts/eas/9SVCr0v8m7oIHhArRiSuTjmpnM4N-2YFFjBaqEyoUGk.apk)
-- **Prior Pre-Redesign Build ID (Deprecated)**: `590d5c91-b468-4deb-840c-96865c8f036c` (Commit `c4c1090`, built before UI redesign).
+- **Build Logs & QR Code**: [https://expo.dev/accounts/beastbhavu/projects/waitwallet/builds/9416170c-36e9-439c-b9c4-6852a237ef07](https://expo.dev/accounts/beastbhavu/projects/waitwallet/builds/9416170c-36e9-439c-b9c4-6852a237ef07)
+- **Direct Redesigned APK Download**: [https://expo.dev/artifacts/eas/Hjz1XAuajvwGlaZMSR8dD6xpAoNyVCIJdYnD5oF0Q88.apk](https://expo.dev/artifacts/eas/Hjz1XAuajvwGlaZMSR8dD6xpAoNyVCIJdYnD5oF0Q88.apk)
+- **Prior Builds**:
+  - `82acac99-4f88-41dd-8fe7-664f1ded4478` (Commit `7a0f663`, initial Option 28 palette integration)
+  - `590d5c91-b468-4deb-840c-96865c8f036c` (Commit `c4c1090`, initial pre-redesign build)
 
 ---
 
