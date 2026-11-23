@@ -6,6 +6,7 @@ import { Settings2 } from 'lucide-react-native';
 
 import {
   Avatar,
+  Badge,
   EmptyState,
   ErrorState,
   IconButton,
@@ -214,9 +215,7 @@ export default function NotificationsScreen() {
                 </Text>
               </View>
 
-              {unread ? (
-                <View style={[styles.dot, { backgroundColor: theme.colors.primary }]} />
-              ) : null}
+              {unread ? <Badge label="unread" tone="primary" size="sm" /> : null}
             </Pressable>
           );
         }}

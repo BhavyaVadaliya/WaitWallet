@@ -89,14 +89,14 @@ export function Button({
       case 'buy':
         return {
           bg: theme.colors.buy,
-          pressedBg: '#188E62',
+          pressedBg: theme.colors.primaryPressed,
           fg: '#FFFFFF',
           border: 'transparent',
         };
       case 'wait':
         return {
           bg: theme.colors.wait,
-          pressedBg: '#D84F65',
+          pressedBg: '#E11D48',
           fg: '#FFFFFF',
           border: 'transparent',
         };

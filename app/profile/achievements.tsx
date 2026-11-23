@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo } from 'react';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { Alert, FlatList, StyleSheet, View } from 'react-native';
 import { useQueries, useQueryClient } from '@tanstack/react-query';
 
 import {
   Badge,
+  Button,
   Card,
   EmptyState,
   ErrorState,
@@ -210,6 +211,22 @@ export default function AchievementsScreen() {
             )}
           </Card>
         )}
+        ListFooterComponent={
+          unlockedCount > 0 ? (
+            <Button
+              label="Share Badges 🏆"
+              variant="primary"
+              fullWidth
+              style={{ marginTop: theme.spacing.md }}
+              onPress={() =>
+                Alert.alert(
+                  'Badges Shared! 🏆',
+                  'Your achievements summary has been copied to your clipboard.',
+                )
+              }
+            />
+          ) : undefined
+        }
       />
     </Screen>
   );

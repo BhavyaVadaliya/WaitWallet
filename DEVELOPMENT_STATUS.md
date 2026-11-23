@@ -167,29 +167,58 @@ npx expo export -p android # Export Android Hermes bundle
 
 ---
 
-## 6. Complete UI/UX Redesign — Option 28: Iris & Coral ✅
+## 6. Complete UI/UX Redesign — Option 28: Cloud Mist, Iris & Coral ✅
 
-- **Design Aesthetic**: Professional, friendly, modern consumer shopping-community application.
-- **Default Theme**: Light mode by default (`#F7F8FC` background, `#FFFFFF` cards, natural subtle shadows).
-- **Color System**:
-  - Primary Indigo: `#6258E8` | Light: `#EFEEFF` | Lavender: `#E9E8FF`
-  - BUY Green: `#20A875` | Surface: `#E7F7EF`
-  - WAIT Coral: `#F16D82` | Surface: `#FFF0F2`
-  - Neutral text: `#20243A` | Secondary: `#73788D` | Muted: `#A0A5B5`
-  - Borders: `#E9EBF2` | Dividers: `#EEF0F5`
-- **Redesigned Screens**:
-  - **Splash Screen**: Vector `WaitWalletLogo` with branded typography and tagline.
-  - **Welcome Screen**: Friendly question header, BUY 👍 / WAIT ⏳ pills, 3 feature highlight cards, indigo primary action.
-  - **Onboarding Screen**: Centered illustration containers, elongated active indicator pill, skip control.
-  - **Auth Screens** (Sign In, Sign Up, Forgot Password): Rounded card containers, crisp typography, clean inputs with floating hints.
-  - **Home Feed**: Greeting with user name and avatar, unread notification counter, pill search bar, horizontal category filter chips, clean pull-to-refresh.
-  - **Create Request**: Clean sectioned form for product photos, expected price, category, urgency, reason, and visibility.
-  - **Explore**: Pill search bar, trending request card, category grid tiles.
-  - **Request Details & Voting Results**: Large hero image, author row, BUY and WAIT side-by-side action buttons, two-tone split VoteBar, embedded Local Advisor card.
-  - **Group Hub**: Group card headers, privacy badges, member avatar stacks, private request listings.
-  - **Spending Insights**: Avoided spending headline, stacked monthly bar chart, decision history stats.
-  - **Price Guessing Game**: Hero product card, guess input, scoring breakdown, leaderboard integration.
-  - **Bottom Navigation**: 5-tab bar with elevated center `(+)` Ask button in Iris `#6258E8`.
+- **Primary Visual Specification**: 3 user-provided Gemini Option 28 reference specification screens (`media_1795417283236_434983f3.webp`, `media_1795417286024_50f08b18.webp`, `media_1795417289519_0a21d011.webp`).
+- **Default Theme**: Light mode by default with Cloud Mist `#F5F7FF` background, Pure White `#FFFFFF` card surfaces, and Deep Indigo `#1E1B4B` text.
+- **Strict Option 28 Action Color Rules**:
+  - **BUY = Vibrant Iris (`#6366F1`)** — *Not green*.
+  - **WAIT = Soft Coral (`#F43F5E`)**.
+  - **Successful / Completed Actions & Admin = Emerald (`#10B981`)**.
+  - Primary interactive actions = Vibrant Iris (`#6366F1`).
+- **Palette Tokens**:
+  - Background: Cloud Mist `#F5F7FF` | Cards: `#FFFFFF` | Secondary Surface: `#EEF2FF`
+  - Primary Iris: `#6366F1` | Dark: `#4F46E5` | Light: `#E0E7FF`
+  - Secondary Coral: `#F43F5E` | Light: `#FFF1F2`
+  - Text: Deep Indigo `#1E1B4B` | Secondary: `#64748B` | Muted: `#94A3B8`
+  - Status: Success Emerald `#10B981` | Warning Amber `#F59E0B` | Error `#EF4444`
+  - Borders: `#E2E8F0` | Subtle: `#EEF2FF`
+
+### Detailed Screen-by-Screen Redesign Coverage:
+
+#### Image 1: Discovery & Onboarding
+- **Splash Screen**: Deep Indigo branded background (`#1E1B4B`), vector `WaitWalletLogo` with white brand title, and tagline *"Think twice. Buy once."*
+- **Welcome Screen**: Cloud Mist background, "Welcome" headline, BUY (Iris) and WAIT (Coral) pills, 3 highlight cards, and "Get Started" in Vibrant Iris.
+- **Onboarding 1 & 2**: 3 animated onboarding slides; slide 2 contains the InterePoll preview card displaying BUY 68% (Iris) vs WAIT 32% (Coral).
+- **Login & Sign Up**: Elevated rounded white cards (`elevation={1}`, radius 20), inputs with floating hints, and "Create Free Account" in Vibrant Iris.
+- **Home Feed**: Greeting with avatar and unread counter, pill search bar (`borderRadius: 24`), horizontal category chips, and RequestCards with BUY (Iris) and WAIT (Coral) metrics.
+- **Explore Hub & Search**: Pill search bar, search history pills, live product results, and tag filters.
+- **Categories Grid**: 2-column colorful category tiles (Tech, Fashion, Travel, Food, Home, Gaming).
+- **Trending Requests**: Ranked list with bold Trending badges (`#1`, `#2`, `#3`, `#4`).
+
+#### Image 2: Creation, Requests & Squads
+- **Create Request — Step 1**: 3-step progress bar ("Step 1 of 3"), Product Name, Price with Currency dropdown, horizontal category chips, Urgency slider/selector, and "Next: Add Photos 📸" in Iris.
+- **Image Selection & Upload — Step 2**: Camera capture tile ("Capture 📷") + 6-slot photo grid with thumbnail preview, cover tag, remove badge `✕`, and dashed empty slots with `+`.
+- **Request Preview — Step 3**: "Review Your Request" card showing cover image, product title, price in Iris, key attributes (Category, Why I want it, Hold duration), voting window duration, blind voting toggle, visibility picker, and "Publish Request 🚀" in Iris.
+- **Request Details & Vote Selection**: Product image carousel, author row, blind voting badge, side-by-side BUY (Iris `#6366F1`) and WAIT (Coral `#F43F5E`) action buttons.
+- **Voting Results & Local Advisor**: "The Verdict" section with custom SVG `DonutVoteChart` (Iris arc for BUY %, Coral arc for WAIT %), Local Advisor card with live recommendation badge.
+- **Comments & Alternatives Thread**: Comments with user avatars, time stamps, vote badges, and prominent "Suggest Cheaper Alternative 💡" card.
+- **User Public Profile**: Avatar with highlighted ring, "@username", "Smart Saver 🏆" badge, decision stats card, and past requests feed.
+- **Groups Hub ("My Squads 👥")**: Squad cards with member avatar stacks, request count badges, Admin in Emerald `#10B981`, and "Create Group +" in Iris.
+- **Group Details & Private Feed**: Group header with member avatars, "Private Feed" label, and private request cards.
+- **Group Members, Roles & Invites**: "Manage" header with `Group` | `Roles` | `Invites` segmented tabs, "Copy invite link" button, and Admin in Emerald (`#10B981`).
+
+#### Image 3: Profile, History, Games & Utilities
+- **My Profile**: Avatar with highlighted border, quick navigation tabs (`My Requests`, `My Votes`, `Wishlist ❤️`), and profile stats row.
+- **Decision History**: Filter pills for `All`, `Purchased` (Iris), `Passed / Saved ⭐` (Coral), `Still Thinking`, and decision cards with vote tallies.
+- **Spending Insights**: Hero card in Vibrant Iris `#6366F1` ("$1,240 Estimated Avoided Spending 💰"), Iris & Coral stacked monthly bar chart.
+- **Achievements & Badges**: Score summary card, achievement tiles (Impulse Slayer 🏆, Voice of Reason 🧠, 7-Day Streak 🔥), and "Share Badges 🏆" button in Iris.
+- **Edit Profile & Settings**: Clean rounded card inputs for display name, username, bio, country, currency, and visibility.
+- **Price Guessing Game**: Round progress ("Round X of 5"), product photo, "Guess the Price!", and "Lock Guess 🔒" in Vibrant Iris.
+- **Game Results**: "Correct! 🎯" banner in Emerald (`#10B981`), "+pts earned", Actual vs Guess breakdown, "Share Score 🏆", and "Next Round 🎯" in Iris.
+- **Leaderboard**: 1st (`🥇`), 2nd (`🥈`), 3rd (`🥉`) podium medals, weekly ranking table with avatar and score in Iris.
+- **Notifications Center**: Unread filter, unread pill badge (`tone="primary"`), timestamps, and deep-link action routing.
+- **Settings & Help**: Categorized sections for Account, Security, Notifications, Appearance, Support with clean card surfaces.
 
 ```bash
 # Build Android preview APK using EAS cloud builder:

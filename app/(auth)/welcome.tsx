@@ -73,7 +73,7 @@ export default function WelcomeScreen() {
 
       <View style={{ gap: theme.spacing.sm, paddingHorizontal: theme.spacing.md }}>
         <Button
-          label="Create an account"
+          label="Get Started"
           size="lg"
           fullWidth
           onPress={() => router.push('/(auth)/sign-up')}

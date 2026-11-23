@@ -188,6 +188,43 @@ export default function ProfileTabScreen() {
         </Card>
       </Pressable>
 
+      {/* ---- Quick Tabs Row (Image 3 Screen 1) ---- */}
+      <View style={styles.quickTabsRow}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="My Requests"
+          onPress={() => router.push('/profile/my-requests')}
+          style={[
+            styles.quickTab,
+            { backgroundColor: theme.colors.surface, borderColor: theme.colors.border },
+          ]}
+        >
+          <Text variant="subhead">🗳️ My Requests</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="My Votes"
+          onPress={() => router.push('/profile/my-votes')}
+          style={[
+            styles.quickTab,
+            { backgroundColor: theme.colors.surface, borderColor: theme.colors.border },
+          ]}
+        >
+          <Text variant="subhead">👍 My Votes</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Wishlist"
+          onPress={() => router.push('/profile/wishlist')}
+          style={[
+            styles.quickTab,
+            { backgroundColor: theme.colors.surface, borderColor: theme.colors.border },
+          ]}
+        >
+          <Text variant="subhead">❤️ Wishlist</Text>
+        </Pressable>
+      </View>
+
       {/* ---- Links ---- */}
       <View style={{ gap: theme.spacing.sm }}>
         {links.map((link) => (
@@ -244,6 +281,16 @@ const styles = StyleSheet.create({
   topRow: { flexDirection: 'row', alignItems: 'center' },
   identityRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   statsRow: { flexDirection: 'row', alignItems: 'center' },
+  quickTabsRow: { flexDirection: 'row', gap: 8, justifyContent: 'space-between' },
+  quickTab: {
+    flex: 1,
+    paddingVertical: 10,
+    paddingHorizontal: 8,
+    borderRadius: 14,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   linkRow: {
     flexDirection: 'row',
     alignItems: 'center',

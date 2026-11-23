@@ -171,7 +171,13 @@ export default function GroupDetailScreen() {
               label={
                 data.myRole === 'owner' ? 'Owner' : data.myRole === 'admin' ? 'Admin' : 'Member'
               }
-              tone={data.myRole === 'member' ? 'neutral' : 'primary'}
+              tone={
+                data.myRole === 'admin'
+                  ? 'success'
+                  : data.myRole === 'owner'
+                    ? 'primary'
+                    : 'neutral'
+              }
               size="sm"
             />
           ) : null}
@@ -214,14 +220,14 @@ export default function GroupDetailScreen() {
 
       {data.myRole ? (
         <Button
-          label="Ask this group 🔒"
+          label="Ask this squad 🔒"
           size="lg"
           fullWidth
           onPress={() => router.push('/(tabs)/create')}
         />
       ) : null}
 
-      <Text variant="headline">🗳️ Group requests</Text>
+      <Text variant="headline">🔒 Private Feed</Text>
     </View>
   );
 

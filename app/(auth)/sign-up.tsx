@@ -191,7 +191,7 @@ export default function SignUpScreen() {
           ) : null}
 
           <Button
-            label="Create account"
+            label="Create Free Account"
             size="lg"
             fullWidth
             loading={isSubmitting}

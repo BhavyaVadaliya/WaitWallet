@@ -1,16 +1,19 @@
 import React, { useState } from 'react';
 import { Alert, FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import * as Clipboard from 'expo-clipboard';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { MoreVertical } from 'lucide-react-native';
+import { Copy, MoreVertical, UserPlus } from 'lucide-react-native';
 
 import {
   Avatar,
   Badge,
+  Button,
   EmptyState,
   ErrorState,
   Screen,
   ScreenHeader,
+  SegmentedControl,
   Sheet,
   SheetOption,
   Skeleton,
@@ -41,6 +44,7 @@ export default function GroupMembersScreen() {
   const userId = useUserId();
   const queryClient = useQueryClient();
   const [selected, setSelected] = useState<MemberRow | null>(null);
+  const [tab, setTab] = useState<'group' | 'roles' | 'invites'>('group');
 
   const group = useQuery({
     queryKey: qk.groups.detail(groupId ?? 'none'),
@@ -56,6 +60,11 @@ export default function GroupMembersScreen() {
 
   const isOwner = group.data?.myRole === 'owner';
   const isManager = isOwner || group.data?.myRole === 'admin';
+
+  const copyInviteLink = async () => {
+    await Clipboard.setStringAsync(`waitwallet://groups/${groupId}/join`);
+    Alert.alert('Link copied! 📋', 'Share this link with friends to invite them to this squad.');
+  };
 
   const refresh = () => {
     void members.refetch();
@@ -120,15 +129,42 @@ export default function GroupMembersScreen() {
 
   return (
     <Screen padded={false}>
-      <ScreenHeader
-        title="Members"
-        emoji="👥"
-        subtitle={group.data ? group.data.name : undefined}
-      />
+      <ScreenHeader title="Manage" emoji="👥" subtitle={group.data ? group.data.name : undefined} />
 
       <FlatList
         data={members.data ?? []}
         keyExtractor={(item) => item.user_id}
+        ListHeaderComponent={
+          <View style={{ gap: theme.spacing.sm, paddingBottom: theme.spacing.sm }}>
+            <SegmentedControl
+              options={[
+                { value: 'group', label: 'Group' },
+                { value: 'roles', label: 'Roles' },
+                { value: 'invites', label: 'Invites' },
+              ]}
+              value={tab}
+              onChange={setTab}
+            />
+
+            <Button
+              label="Copy invite link"
+              variant="outline"
+              icon={Copy}
+              fullWidth
+              onPress={() => void copyInviteLink()}
+            />
+
+            {tab === 'invites' ? (
+              <Button
+                label="Send invitation"
+                variant="primary"
+                icon={UserPlus}
+                fullWidth
+                onPress={() => router.push(`/groups/${groupId}/invite`)}
+              />
+            ) : null}
+          </View>
+        }
         contentContainerStyle={{
           paddingHorizontal: theme.spacing.md,
           paddingBottom: theme.spacing.xxl,
@@ -190,7 +226,9 @@ export default function GroupMembersScreen() {
 
               <Badge
                 label={item.role === 'owner' ? 'Owner' : item.role === 'admin' ? 'Admin' : 'Member'}
-                tone={item.role === 'member' ? 'neutral' : 'primary'}
+                tone={
+                  item.role === 'admin' ? 'success' : item.role === 'owner' ? 'primary' : 'neutral'
+                }
                 size="sm"
               />
 

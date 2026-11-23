@@ -43,10 +43,12 @@ export default function CategoriesScreen() {
       <FlatList
         data={data ?? []}
         keyExtractor={(item) => item.id}
+        numColumns={2}
+        columnWrapperStyle={{ gap: 12 }}
         contentContainerStyle={{
           paddingHorizontal: theme.spacing.md,
           paddingBottom: theme.spacing.xxl,
-          gap: theme.spacing.sm,
+          gap: 12,
         }}
         ListEmptyComponent={
           <EmptyState
@@ -56,56 +58,54 @@ export default function CategoriesScreen() {
             compact
           />
         }
-        renderItem={({ item }) => (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`Browse ${item.name}`}
-            onPress={() => router.push({ pathname: '/trending', params: { categoryId: item.id } })}
-            style={({ pressed }) => [
-              styles.row,
-              {
-                backgroundColor: pressed ? theme.colors.surfaceMuted : theme.colors.surface,
-                borderRadius: theme.radius.lg,
-                borderColor: theme.colors.border,
-              },
-            ]}
-          >
-            <View
-              style={[
-                styles.emojiTile,
+        renderItem={({ item, index }) => {
+          const colors = [
+            '#6366F1', // Iris
+            '#F43F5E', // Coral
+            '#0EA5E9', // Sky Blue
+            '#F59E0B', // Amber
+            '#10B981', // Emerald
+            '#8B5CF6', // Violet
+            '#EC4899', // Pink
+            '#3B82F6', // Blue
+          ];
+          const tileBg = item.color || colors[index % colors.length];
+
+          return (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Browse ${item.name}`}
+              onPress={() =>
+                router.push({ pathname: '/trending', params: { categoryId: item.id } })
+              }
+              style={({ pressed }) => [
+                styles.tile,
                 {
-                  backgroundColor: item.color ? `${item.color}22` : theme.colors.primarySoft,
-                  borderRadius: theme.radius.md,
+                  backgroundColor: tileBg,
+                  borderRadius: 20,
+                  opacity: pressed ? 0.88 : 1,
                 },
+                theme.shadow(1),
               ]}
             >
-              <Text style={{ fontSize: 24 }}>{item.emoji}</Text>
-            </View>
-            <Text variant="bodyStrong" style={{ flex: 1 }}>
-              {item.name}
-            </Text>
-            <Text variant="headline" tone="tertiary">
-              ›
-            </Text>
-          </Pressable>
-        )}
+              <Text style={{ fontSize: 36, marginBottom: 6 }}>{item.emoji}</Text>
+              <Text variant="headline" color="#FFFFFF" align="center">
+                {item.name}
+              </Text>
+            </Pressable>
+          );
+        }}
       />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-    padding: 12,
-    borderWidth: 1,
-  },
-  emojiTile: {
-    width: 48,
-    height: 48,
+  tile: {
+    flex: 1,
+    height: 120,
     alignItems: 'center',
     justifyContent: 'center',
+    padding: 16,
   },
 });

@@ -46,7 +46,7 @@ export default function GroupsScreen() {
     <View style={{ gap: theme.spacing.md, paddingBottom: theme.spacing.sm }}>
       <View style={styles.titleRow}>
         <View style={{ flex: 1 }}>
-          <Text variant="title1">Groups 👥</Text>
+          <Text variant="title1">My Squads 👥</Text>
           <Text variant="subhead" tone="secondary">
             Private circles for decisions you would rather not post publicly
           </Text>
@@ -167,7 +167,7 @@ export default function GroupsScreen() {
               {item.myRole && item.myRole !== 'member' ? (
                 <Badge
                   label={item.myRole === 'owner' ? 'Owner' : 'Admin'}
-                  tone="primary"
+                  tone={item.myRole === 'admin' ? 'success' : 'primary'}
                   size="sm"
                 />
               ) : null}
@@ -177,8 +177,8 @@ export default function GroupsScreen() {
         ListFooterComponent={
           (groups.data?.length ?? 0) > 0 ? (
             <Button
-              label="Create another group"
-              variant="outline"
+              label="Create Group +"
+              variant="primary"
               fullWidth
               icon={Plus}
               style={{ marginTop: theme.spacing.md }}

@@ -190,7 +190,7 @@ export default function PlayGameScreen() {
         {!revealed ? (
           <>
             <Input
-              label="What do you think it costs?"
+              label="Guess the Price!"
               placeholder="0.00"
               prefix={product.currency}
               keyboardType="decimal-pad"
@@ -200,7 +200,7 @@ export default function PlayGameScreen() {
               hint="Closer guesses score more. A wild guess scores zero."
             />
             <Button
-              label="Lock it in 🔒"
+              label="Lock Guess 🔒"
               size="lg"
               fullWidth
               disabled={parsedGuess === null}
@@ -214,23 +214,33 @@ export default function PlayGameScreen() {
               style={{
                 backgroundColor:
                   points >= 80
-                    ? theme.colors.buySoft
+                    ? theme.colors.successSoft
                     : points >= 40
                       ? theme.colors.warningSoft
                       : theme.colors.dangerSoft,
+                borderColor:
+                  points >= 80
+                    ? theme.colors.success
+                    : points >= 40
+                      ? theme.colors.warning
+                      : theme.colors.danger,
+                borderWidth: 1,
                 gap: 6,
                 alignItems: 'center',
               }}
             >
-              <Text style={{ fontSize: 40 }}>
-                {points >= 80 ? '🎯' : points >= 40 ? '🙂' : '😅'}
+              <Text
+                variant="title1"
+                color={points >= 80 ? theme.colors.success : theme.colors.text}
+              >
+                {points >= 80 ? 'Correct! 🎯' : points >= 40 ? 'Close! 🙂' : 'Not quite! 😅'}
               </Text>
-              <Text variant="title2">{points} points</Text>
+              <Text variant="title2" color={theme.colors.primary}>
+                +{points} pts earned!
+              </Text>
               <Text variant="callout" tone="secondary" align="center">
-                You guessed {formatMoney(parsedGuess ?? 0, product.currency)}
-              </Text>
-              <Text variant="headline">
-                It is {formatMoney(Number(product.actual_price), product.currency)}
+                Your Guess: {formatMoney(parsedGuess ?? 0, product.currency)} vs Actual:{' '}
+                {formatMoney(Number(product.actual_price), product.currency)}
               </Text>
               <Text variant="caption" tone="tertiary">
                 {difference === 0

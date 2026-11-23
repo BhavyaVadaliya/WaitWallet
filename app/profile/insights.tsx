@@ -91,16 +91,23 @@ export default function InsightsScreen() {
       <View style={{ paddingHorizontal: theme.spacing.md, gap: theme.spacing.lg }}>
         {/* ---- Headline numbers ---- */}
         <View style={{ gap: theme.spacing.sm }}>
-          <Card elevation={0} style={{ backgroundColor: theme.colors.waitSoft, gap: 4 }}>
-            <Text variant="subhead" tone="secondary">
-              ⏳ Estimated spending avoided
+          <Card
+            elevation={1}
+            style={{
+              backgroundColor: theme.colors.primary,
+              gap: 6,
+              borderRadius: theme.radius.xl,
+            }}
+          >
+            <Text variant="subhead" color="rgba(255, 255, 255, 0.85)">
+              💰 Estimated Avoided Spending
             </Text>
-            <Text variant="display" color={theme.colors.wait}>
+            <Text variant="display" color="#FFFFFF">
               {formatMoney(data.estimatedAvoided, data.currency)}
             </Text>
-            <Text variant="caption" tone="tertiary">
+            <Text variant="caption" color="rgba(255, 255, 255, 0.75)">
               The asking price of {data.notPurchased} {plural(data.notPurchased, 'request')} you
-              decided to skip.
+              decided to skip after community feedback.
             </Text>
           </Card>
 

@@ -19,6 +19,7 @@ export {
   type EmptyStateProps,
 } from './Feedback';
 export { VoteBar, type VoteBarProps } from './VoteBar';
+export { DonutVoteChart, type DonutVoteChartProps } from './DonutVoteChart';
 export { Screen, ScreenHeader, type ScreenProps } from './Screen';
 export { SegmentedControl, type SegmentOption } from './SegmentedControl';
 export { Sheet, SheetOption } from './Sheet';

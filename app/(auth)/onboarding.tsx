@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 
-import { Button, Text } from '@/components/ui';
+import { Button, Card, Text } from '@/components/ui';
 import { updateProfile } from '@/services/social';
 import { useAuthStore } from '@/store/auth';
 import { useTheme } from '@/theme';
@@ -18,13 +18,13 @@ import { useTheme } from '@/theme';
 const SLIDES = [
   {
     emoji: '🛍️',
-    title: 'Share what you want to buy',
+    title: "Post what you're tempted to buy",
     body: 'Post the product, the price and why you want it. Pictures help people give you a real opinion.',
   },
   {
     emoji: '🤔',
-    title: 'Let the community weigh in',
-    body: 'Friends and strangers vote BUY 👍 or WAIT ⏳, and tell you why. Turn on blind voting to keep opinions honest.',
+    title: 'Friends & community vote BUY or WAIT',
+    body: 'Friends and strangers vote BUY or WAIT, and tell you why. Turn on blind voting to keep opinions honest.',
   },
   {
     emoji: '💚',
@@ -100,6 +100,43 @@ export default function OnboardingScreen() {
         <Text variant="body" tone="secondary" align="center" style={styles.bodyText}>
           {slide.body}
         </Text>
+
+        {step === 1 ? (
+          <Card
+            elevation={1}
+            style={{
+              width: '100%',
+              maxWidth: 260,
+              padding: 12,
+              gap: 8,
+              marginTop: 12,
+              borderRadius: 16,
+            }}
+          >
+            <Text variant="caption" tone="tertiary" align="center" style={{ fontWeight: '600' }}>
+              InterePoll Community Preview
+            </Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <Text variant="caption" color={theme.colors.buy} style={{ fontWeight: '700' }}>
+                BUY 68%
+              </Text>
+              <Text variant="caption" color={theme.colors.wait} style={{ fontWeight: '700' }}>
+                WAIT 32%
+              </Text>
+            </View>
+            <View
+              style={{
+                height: 6,
+                borderRadius: 3,
+                backgroundColor: theme.colors.wait,
+                overflow: 'hidden',
+                flexDirection: 'row',
+              }}
+            >
+              <View style={{ width: '68%', height: '100%', backgroundColor: theme.colors.buy }} />
+            </View>
+          </Card>
+        ) : null}
       </View>
 
       <View style={{ gap: theme.spacing.lg, paddingHorizontal: theme.spacing.md }}>

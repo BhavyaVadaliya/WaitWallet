@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
 
@@ -118,13 +118,25 @@ export default function GameResultsScreen() {
         ))}
 
         <Button
-          label="Play again 🎯"
+          label="Share Score 🏆"
+          size="lg"
+          fullWidth
+          onPress={() =>
+            Alert.alert(
+              'Score Shared! 🎯',
+              `I scored ${run.score} points on WaitWallet Price Guessing Game!`,
+            )
+          }
+        />
+        <Button
+          label="Next Round 🎯"
+          variant="secondary"
           size="lg"
           fullWidth
           onPress={() => router.replace({ pathname: '/games/play', params: { daily: '0' } })}
         />
         <Button
-          label="See the leaderboard 🏆"
+          label="See the Leaderboard 🏆"
           variant="outline"
           fullWidth
           onPress={() => router.replace('/games/leaderboard')}

@@ -1,45 +1,54 @@
 /**
- * WaitWallet brand palette · Light-first Modern Consumer Redesign
+ * WaitWallet brand palette · Option 28: Cloud Mist, Iris & Coral
  *
- * Primary Indigo & Secondary Lavender with BUY Green and WAIT Coral.
- * Clean, bright, friendly, and professional shopping-community aesthetic.
+ * Background: Cloud Mist (#F5F7FF), Pure White (#FFFFFF), Secondary Surface (#EEF2FF)
+ * Primary: Vibrant Iris (#6366F1), Iris Dark (#4F46E5), Iris Light (#E0E7FF)
+ * Secondary: Soft Coral (#F43F5E), Coral Light (#FFF1F2)
+ * Text: Deep Indigo (#1E1B4B), Secondary (#64748B), Muted (#94A3B8)
+ * Borders: Border (#E2E8F0), Light Border (#EEF2FF)
+ * Status: Success (#10B981), Warning (#F59E0B), Error (#EF4444)
+ * Action Rules: BUY = Vibrant Iris (#6366F1), WAIT = Soft Coral (#F43F5E)
  */
 
 export const brand = {
-  primary: '#6258E8',
-  primaryDark: '#5147D6',
-  primaryLight: '#EFEEFF',
-  secondaryLavender: '#E9E8FF',
+  primary: '#6366F1',
+  primaryDark: '#4F46E5',
+  primaryLight: '#E0E7FF',
+  secondarySurface: '#EEF2FF',
 
-  dark: '#20243A',
-  green: '#20A875',
-  coral: '#F16D82',
-  mint: '#E7F7EF',
+  coral: '#F43F5E',
+  coralLight: '#FFF1F2',
 
-  background: '#F7F8FC',
+  dark: '#1E1B4B',
+  emerald: '#10B981',
+
+  background: '#F5F7FF',
   screen: '#FFFFFF',
-  secondaryBackground: '#F1F4FB',
+  secondaryBackground: '#EEF2FF',
   white: '#FFFFFF',
 
-  text: '#20243A',
-  textSecondary: '#73788D',
-  textMuted: '#A0A5B5',
+  text: '#1E1B4B',
+  textSecondary: '#64748B',
+  textMuted: '#94A3B8',
 
-  border: '#E9EBF2',
-  divider: '#EEF0F5',
-  danger: '#E45D66',
-  warning: '#E9A23B',
+  border: '#E2E8F0',
+  borderLight: '#EEF2FF',
+  divider: '#EEF2FF',
+  danger: '#EF4444',
+  warning: '#F59E0B',
+  success: '#10B981',
 } as const;
 
 /** Supporting tints for subtle badges, highlights and chips */
 export const support = {
-  greenSoft: '#E7F7EF',
-  greenDeep: '#188E62',
-  coralSoft: '#FFF0F2',
-  coralDeep: '#D84F65',
-  amberSoft: '#FFF8EC',
-  indigoSoft: '#EFEEFF',
-  indigoDeep: '#5147D6',
+  irisSoft: '#EEF2FF',
+  irisDeep: '#4F46E5',
+  coralSoft: '#FFF1F2',
+  coralDeep: '#E11D48',
+  emeraldSoft: '#ECFDF5',
+  emeraldDeep: '#059669',
+  amberSoft: '#FFFBEB',
+  slateSoft: '#F1F5F9',
 } as const;
 
 export type ColorTokens = {
@@ -64,12 +73,16 @@ export type ColorTokens = {
   primarySoft: string;
   primaryBorder: string;
 
-  /** The "BUY" side of every vote visualisation. */
+  /** The "BUY" side of every vote visualisation (Vibrant Iris #6366F1). */
   buy: string;
   buySoft: string;
-  /** The "WAIT" side of every vote visualisation. */
+  /** The "WAIT" side of every vote visualisation (Soft Coral #F43F5E). */
   wait: string;
   waitSoft: string;
+
+  /** Successful / completed actions (Emerald #10B981) */
+  success: string;
+  successSoft: string;
 
   danger: string;
   dangerSoft: string;
@@ -80,6 +93,7 @@ export type ColorTokens = {
 
   border: string;
   borderStrong: string;
+  borderLight: string;
   divider: string;
 
   /** Scrim behind modals. */
@@ -92,83 +106,91 @@ export type ColorTokens = {
 };
 
 export const lightColors: ColorTokens = {
-  background: '#F7F8FC',
+  background: '#F5F7FF',
   surface: '#FFFFFF',
   surfaceElevated: '#FFFFFF',
-  surfaceMuted: '#F1F4FB',
+  surfaceMuted: '#EEF2FF',
 
-  text: '#20243A',
-  textSecondary: '#73788D',
-  textTertiary: '#A0A5B5',
+  text: '#1E1B4B',
+  textSecondary: '#64748B',
+  textTertiary: '#94A3B8',
   textOnPrimary: '#FFFFFF',
   textOnDark: '#FFFFFF',
 
-  primary: '#6258E8',
-  primaryPressed: '#5147D6',
-  primarySoft: '#EFEEFF',
-  primaryBorder: '#D8D5FC',
+  primary: '#6366F1',
+  primaryPressed: '#4F46E5',
+  primarySoft: '#EEF2FF',
+  primaryBorder: '#E0E7FF',
 
-  buy: '#20A875',
-  buySoft: '#E7F7EF',
-  wait: '#F16D82',
-  waitSoft: '#FFF0F2',
+  buy: '#6366F1',
+  buySoft: '#EEF2FF',
+  wait: '#F43F5E',
+  waitSoft: '#FFF1F2',
 
-  danger: '#E45D66',
-  dangerSoft: '#FDE8E9',
-  warning: '#E9A23B',
-  warningSoft: '#FEF5E7',
-  info: '#6258E8',
-  infoSoft: '#EFEEFF',
+  success: '#10B981',
+  successSoft: '#ECFDF5',
 
-  border: '#E9EBF2',
-  borderStrong: '#D6D9E5',
-  divider: '#EEF0F5',
+  danger: '#EF4444',
+  dangerSoft: '#FEF2F2',
+  warning: '#F59E0B',
+  warningSoft: '#FFFBEB',
+  info: '#6366F1',
+  infoSoft: '#EEF2FF',
 
-  overlay: 'rgba(32, 36, 58, 0.45)',
-  shadow: '#20243A',
+  border: '#E2E8F0',
+  borderStrong: '#CBD5E1',
+  borderLight: '#EEF2FF',
+  divider: '#EEF2FF',
+
+  overlay: 'rgba(30, 27, 75, 0.45)',
+  shadow: '#1E1B4B',
 
   tabBar: '#FFFFFF',
-  tabBarBorder: '#EEF0F5',
-  tabInactive: '#73788D',
+  tabBarBorder: '#E2E8F0',
+  tabInactive: '#94A3B8',
 };
 
 export const darkColors: ColorTokens = {
-  background: '#121526',
-  surface: '#1A1E36',
-  surfaceElevated: '#222846',
-  surfaceMuted: '#2A3052',
+  background: '#0F172A',
+  surface: '#1E293B',
+  surfaceElevated: '#334155',
+  surfaceMuted: '#1E293B',
 
-  text: '#F0F2FA',
-  textSecondary: '#9BA3BF',
-  textTertiary: '#6C7491',
+  text: '#F8FAFC',
+  textSecondary: '#94A3B8',
+  textTertiary: '#64748B',
   textOnPrimary: '#FFFFFF',
   textOnDark: '#FFFFFF',
 
-  primary: '#7B73F0',
-  primaryPressed: '#6258E8',
-  primarySoft: '#252654',
-  primaryBorder: '#3E4085',
+  primary: '#818CF8',
+  primaryPressed: '#6366F1',
+  primarySoft: '#312E81',
+  primaryBorder: '#4338CA',
 
-  buy: '#2CC48D',
-  buySoft: '#153828',
-  wait: '#F57F92',
-  waitSoft: '#3D1D24',
+  buy: '#818CF8',
+  buySoft: '#1E1B4B',
+  wait: '#FB7185',
+  waitSoft: '#4C0519',
 
-  danger: '#F2757E',
-  dangerSoft: '#3D1D22',
-  warning: '#F5B353',
-  warningSoft: '#3D2D18',
-  info: '#7B73F0',
-  infoSoft: '#252654',
+  success: '#34D399',
+  successSoft: '#064E3B',
 
-  border: '#2C3355',
-  borderStrong: '#3D4672',
-  divider: '#242A4A',
+  danger: '#F87171',
+  dangerSoft: '#450A0A',
+  warning: '#FBBF24',
+  warningSoft: '#451A03',
+  info: '#818CF8',
+  infoSoft: '#312E81',
 
-  overlay: 'rgba(10, 12, 22, 0.65)',
+  border: '#334155',
+  borderStrong: '#475569',
+  borderLight: '#1E293B',
+  divider: '#334155',
+
+  overlay: 'rgba(15, 23, 42, 0.75)',
   shadow: '#000000',
 
-  tabBar: '#15182D',
-  tabBarBorder: '#242A4A',
-  tabInactive: '#6C7491',
+  tabBar: '#1E293B',
+  tabBarBorder: '#334155',
+  tabInactive: '#64748B',
 };

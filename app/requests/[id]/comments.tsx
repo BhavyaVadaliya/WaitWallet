@@ -11,10 +11,11 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Heart, Send, X } from 'lucide-react-native';
+import { Heart, Lightbulb, Send, X } from 'lucide-react-native';
 
 import {
   Avatar,
+  Card,
   EmptyState,
   ErrorState,
   IconButton,
@@ -180,6 +181,33 @@ export default function CommentsScreen() {
           data={items}
           keyExtractor={(item) => item.id}
           renderItem={renderComment}
+          ListHeaderComponent={
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Suggest cheaper alternative"
+              onPress={() => requestId && router.push(`/requests/${requestId}`)}
+            >
+              <Card
+                elevation={0}
+                style={{
+                  backgroundColor: theme.colors.primarySoft,
+                  borderColor: theme.colors.primaryBorder,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 12,
+                  marginBottom: theme.spacing.xs,
+                }}
+              >
+                <Lightbulb size={24} color={theme.colors.primary} />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text variant="bodyStrong">Suggest Cheaper Alternative 💡</Text>
+                  <Text variant="caption" tone="secondary">
+                    Found a better deal or refurbished pick? Help them save.
+                  </Text>
+                </View>
+              </Card>
+            </Pressable>
+          }
           ListEmptyComponent={renderEmpty}
           contentContainerStyle={{
             paddingHorizontal: theme.spacing.md,

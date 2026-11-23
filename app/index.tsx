@@ -4,7 +4,7 @@ import { Redirect } from 'expo-router';
 
 import { useAuthStore } from '@/store/auth';
 import { Text, WaitWalletLogo } from '@/components/ui';
-import { useTheme } from '@/theme';
+import { brand } from '@/theme/palette';
 
 /**
  * Splash / entry route.
@@ -15,7 +15,6 @@ import { useTheme } from '@/theme';
  * after mount.
  */
 export default function SplashRoute() {
-  const theme = useTheme();
   const status = useAuthStore((s) => s.status);
   const initialised = useAuthStore((s) => s.initialised);
   const profile = useAuthStore((s) => s.profile);
@@ -38,17 +37,17 @@ export default function SplashRoute() {
   }
 
   return (
-    <View style={[styles.root, { backgroundColor: theme.colors.background }]}>
+    <View style={[styles.root, { backgroundColor: brand.dark }]}>
       <View style={styles.centerBox}>
-        <WaitWalletLogo size={84} />
-        <Text variant="title1" align="center" style={styles.title}>
+        <WaitWalletLogo size={88} />
+        <Text variant="title1" align="center" style={styles.title} color="#FFFFFF">
           WaitWallet
         </Text>
-        <Text variant="callout" align="center" style={styles.tagline}>
+        <Text variant="callout" align="center" style={styles.tagline} color="#E0E7FF">
           Think twice. Buy once. 💚
         </Text>
       </View>
-      <ActivityIndicator color={theme.colors.primary} style={{ marginTop: 28 }} />
+      <ActivityIndicator color={brand.primary} style={{ marginTop: 28 }} />
     </View>
   );
 }

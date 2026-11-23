@@ -73,7 +73,15 @@ export function Divider({ spacing = 0 }: { spacing?: number }) {
   );
 }
 
-export type BadgeTone = 'neutral' | 'buy' | 'wait' | 'primary' | 'danger' | 'info' | 'warning';
+export type BadgeTone =
+  | 'neutral'
+  | 'buy'
+  | 'wait'
+  | 'primary'
+  | 'danger'
+  | 'info'
+  | 'warning'
+  | 'success';
 
 export function Badge({
   label,
@@ -96,6 +104,7 @@ export function Badge({
     danger: { bg: theme.colors.dangerSoft, fg: theme.colors.danger },
     info: { bg: theme.colors.infoSoft, fg: theme.colors.info },
     warning: { bg: theme.colors.warningSoft, fg: theme.colors.warning },
+    success: { bg: theme.colors.successSoft, fg: theme.colors.success },
   };
 
   const { bg, fg } = tones[tone];

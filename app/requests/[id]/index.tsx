@@ -11,6 +11,7 @@ import {
   Button,
   Card,
   Divider,
+  DonutVoteChart,
   EmptyState,
   ErrorState,
   IconButton,
@@ -340,6 +341,15 @@ export default function RequestDetailScreen() {
           onDecide={() => setDecisionOpen(true)}
         />
 
+        {/* ---- The Verdict (Donut Vote Chart) ---- */}
+        {showResults ? (
+          <Section title="The Verdict" emoji="⚖️">
+            <Card elevation={1} style={{ alignItems: 'center', paddingVertical: theme.spacing.md }}>
+              <DonutVoteChart buy={request.buy_votes} wait={request.wait_votes} />
+            </Card>
+          </Section>
+        ) : null}
+
         {/* ---- Vote explanations ---- */}
         {showResults && (reasons.data?.length ?? 0) > 0 ? (
           <Section title="What people said" emoji="💬">
@@ -406,6 +416,21 @@ export default function RequestDetailScreen() {
                 Rule-based guidance, runs completely offline
               </Text>
             </View>
+            <Badge
+              label={
+                request.wait_votes > request.buy_votes ||
+                (request.budget !== null && request.price > request.budget)
+                  ? 'WAIT'
+                  : 'BUY'
+              }
+              tone={
+                request.wait_votes > request.buy_votes ||
+                (request.budget !== null && request.price > request.budget)
+                  ? 'wait'
+                  : 'buy'
+              }
+              size="sm"
+            />
           </View>
 
           <Text variant="callout" tone="secondary">

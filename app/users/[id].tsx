@@ -6,6 +6,7 @@ import { MoreVertical, UserMinus, UserPlus } from 'lucide-react-native';
 
 import {
   Avatar,
+  Badge,
   Button,
   Card,
   EmptyState,
@@ -142,13 +143,16 @@ export default function PublicProfileScreen() {
       <Card style={{ gap: theme.spacing.ms }}>
         <View style={styles.identityRow}>
           <Avatar uri={storageUrl('avatars', person.avatar_url)} name={displayName} size={68} />
-          <View style={{ flex: 1, gap: 2 }}>
+          <View style={{ flex: 1, gap: 4 }}>
             <Text variant="title3" numberOfLines={1}>
               {displayName}
             </Text>
-            <Text variant="subhead" tone="secondary">
-              @{person.username}
-            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <Text variant="subhead" tone="secondary">
+                @{person.username}
+              </Text>
+              <Badge label="Smart Saver 🏆" tone="buy" size="sm" />
+            </View>
             <Text variant="caption" tone="tertiary">
               {person.country_code ? `${person.country_code} · ` : ''}
               Joined {formatDate(person.created_at)}

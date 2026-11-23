@@ -9,6 +9,7 @@ import {
   Screen,
   ScreenHeader,
   SegmentedControl,
+  Text,
 } from '@/components/ui';
 import { SORT_OPTIONS, type SortOption } from '@/constants';
 import { RequestCard } from '@/features/requests/RequestCard';
@@ -94,12 +95,46 @@ export default function TrendingScreen() {
             />
           )
         }
-        renderItem={({ item }) => (
-          <RequestCard
-            request={item}
-            viewerId={viewerId}
-            onToggleSave={(request) => toggleSave.mutate(request)}
-          />
+        renderItem={({ item, index }) => (
+          <View style={{ gap: 8 }}>
+            <View
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 4 }}
+            >
+              <View
+                style={{
+                  width: 28,
+                  height: 28,
+                  borderRadius: 14,
+                  backgroundColor:
+                    index === 0
+                      ? '#6366F1'
+                      : index === 1
+                        ? '#4F46E5'
+                        : index === 2
+                          ? '#818CF8'
+                          : theme.colors.surfaceMuted,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text
+                  variant="caption"
+                  color={index < 3 ? '#FFFFFF' : theme.colors.textSecondary}
+                  style={{ fontWeight: '800' }}
+                >
+                  {index + 1}
+                </Text>
+              </View>
+              <Text variant="subhead" tone="secondary" style={{ fontWeight: '700' }}>
+                Trending #{index + 1}
+              </Text>
+            </View>
+            <RequestCard
+              request={item}
+              viewerId={viewerId}
+              onToggleSave={(request) => toggleSave.mutate(request)}
+            />
+          </View>
         )}
       />
     </Screen>

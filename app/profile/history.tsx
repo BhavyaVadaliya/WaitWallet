@@ -28,9 +28,9 @@ const META: Record<
   DecisionOutcome,
   { label: string; emoji: string; tone: 'buy' | 'wait' | 'info' }
 > = {
-  purchased: { label: 'Bought it', emoji: '🛍️', tone: 'buy' },
-  not_purchased: { label: 'Skipped it', emoji: '⏳', tone: 'wait' },
-  considering: { label: 'Still thinking', emoji: '🤔', tone: 'info' },
+  purchased: { label: 'Purchased', emoji: '🛍️', tone: 'buy' },
+  not_purchased: { label: 'Passed / Saved ⭐', emoji: '⏳', tone: 'wait' },
+  considering: { label: 'Still Thinking', emoji: '🤔', tone: 'info' },
 };
 
 export default function DecisionHistoryScreen() {
@@ -61,9 +61,9 @@ export default function DecisionHistoryScreen() {
             <SegmentedControl
               options={[
                 { value: 'all', label: 'All', emoji: '📋' },
-                { value: 'purchased', label: 'Bought', emoji: '🛍️' },
-                { value: 'not_purchased', label: 'Skipped', emoji: '⏳' },
-                { value: 'considering', label: 'Thinking', emoji: '🤔' },
+                { value: 'purchased', label: 'Purchased', emoji: '🛍️' },
+                { value: 'not_purchased', label: 'Passed / Saved ⭐', emoji: '⏳' },
+                { value: 'considering', label: 'Still Thinking', emoji: '🤔' },
               ]}
               value={filter}
               onChange={setFilter}
