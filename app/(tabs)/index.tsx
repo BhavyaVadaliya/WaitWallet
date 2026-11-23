@@ -47,7 +47,7 @@ export default function HomeFeedScreen() {
   const profile = useAuthStore((s) => s.profile);
 
   const [scope, setScope] = useState<FeedScope>('everyone');
-  const [sort, setSort] = useState<SortOption>('recent');
+  const [sort, setSort] = useState<SortOption>('active');
   const [categoryId, setCategoryId] = useState<string | null>(null);
 
   const filters = useMemo(() => ({ sort, categoryId, scope }), [sort, categoryId, scope]);
@@ -182,13 +182,17 @@ export default function HomeFeedScreen() {
         </ScrollView>
       </View>
 
-      <SegmentedControl
-        options={SORT_OPTIONS}
-        value={sort}
-        onChange={setSort}
-        scrollable
-        accessibilityLabel="Sort the feed"
-      />
+      <View style={{ gap: theme.spacing.sm }}>
+        <Text variant="headline">⚡ Feed Filter</Text>
+        <SegmentedControl
+          options={SORT_OPTIONS}
+          value={sort}
+          onChange={setSort}
+          variant="pills"
+          scrollable
+          accessibilityLabel="Sort and filter the feed"
+        />
+      </View>
     </View>
   );
 

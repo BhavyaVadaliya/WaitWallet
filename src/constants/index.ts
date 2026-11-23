@@ -76,12 +76,14 @@ export const REPORT_REASONS = [
   { value: 'other', label: 'Something else' },
 ] as const;
 
-/** Sorting offered on the feed and explore screens. */
+/** Sorting and filtering offered on the feed and explore screens. */
 export const SORT_OPTIONS = [
+  { value: 'active', label: 'Voting Open', emoji: '🗳️' },
+  { value: 'trending', label: 'Hot Debates', emoji: '🔥' },
   { value: 'recent', label: 'Newest', emoji: '🕒' },
-  { value: 'trending', label: 'Trending', emoji: '🔥' },
-  { value: 'closing', label: 'Closing soon', emoji: '⏰' },
-  { value: 'priciest', label: 'Big ticket', emoji: '💰' },
+  { value: 'closing', label: 'Closing Soon', emoji: '⏰' },
+  { value: 'budget', label: 'Under $100', emoji: '🏷️' },
+  { value: 'priciest', label: 'Big Ticket', emoji: '💎' },
 ] as const;
 
 export type SortOption = (typeof SORT_OPTIONS)[number]['value'];

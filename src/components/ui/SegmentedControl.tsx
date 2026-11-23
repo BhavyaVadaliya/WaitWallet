@@ -16,6 +16,7 @@ export function SegmentedControl<T extends string>({
   value,
   onChange,
   scrollable = false,
+  variant = 'segmented',
   accessibilityLabel,
 }: {
   options: readonly SegmentOption<T>[];
@@ -23,10 +24,13 @@ export function SegmentedControl<T extends string>({
   onChange: (next: T) => void;
   /** Use when there are more than three options. */
   scrollable?: boolean;
+  variant?: 'segmented' | 'pills';
   accessibilityLabel?: string;
 }) {
   const theme = useTheme();
   const layout = useResponsiveLayout();
+
+  const isPill = variant === 'pills' || scrollable;
 
   const segments = options.map((option) => {
     const selected = option.value === value;
@@ -44,14 +48,23 @@ export function SegmentedControl<T extends string>({
         }}
         style={[
           styles.segment,
-          // On a small phone the default padding pushes labels like
-          // "Everyone" into an ellipsis. Tightening it buys the ~8pt
-          // needed to fit, which reads better than truncation.
-          { paddingHorizontal: layout.isCompact ? 6 : 12 },
-          scrollable ? styles.segmentScrollable : { flex: 1 },
+          isPill ? styles.pillSegment : { flex: 1 },
           {
-            backgroundColor: selected ? theme.colors.surface : 'transparent',
-            borderRadius: theme.radius.sm,
+            paddingHorizontal: isPill ? 14 : layout.isCompact ? 6 : 12,
+            borderRadius: isPill ? 999 : theme.radius.sm,
+            backgroundColor: isPill
+              ? selected
+                ? theme.colors.primary
+                : theme.colors.surface
+              : selected
+                ? theme.colors.surface
+                : 'transparent',
+            borderColor: isPill
+              ? selected
+                ? theme.colors.primary
+                : theme.colors.border
+              : 'transparent',
+            borderWidth: isPill ? 1 : 0,
           },
           selected ? theme.shadow(1) : null,
         ]}
@@ -59,7 +72,16 @@ export function SegmentedControl<T extends string>({
         <Text
           variant="subhead"
           numberOfLines={1}
-          color={selected ? theme.colors.text : theme.colors.textSecondary}
+          style={isPill && selected ? { fontWeight: '700' } : undefined}
+          color={
+            isPill
+              ? selected
+                ? '#FFFFFF'
+                : theme.colors.textSecondary
+              : selected
+                ? theme.colors.text
+                : theme.colors.textSecondary
+          }
         >
           {option.emoji ? `${option.emoji} ` : ''}
           {option.label}
@@ -71,8 +93,10 @@ export function SegmentedControl<T extends string>({
   const containerStyle = [
     styles.container,
     {
-      backgroundColor: theme.colors.surfaceMuted,
-      borderRadius: theme.radius.md,
+      backgroundColor: isPill ? 'transparent' : theme.colors.surfaceMuted,
+      borderRadius: isPill ? 0 : theme.radius.md,
+      gap: isPill ? 8 : 4,
+      padding: isPill ? 0 : 4,
     },
   ];
 
@@ -82,7 +106,7 @@ export function SegmentedControl<T extends string>({
         horizontal
         showsHorizontalScrollIndicator={false}
         accessibilityLabel={accessibilityLabel}
-        contentContainerStyle={containerStyle}
+        contentContainerStyle={[containerStyle, { paddingHorizontal: 2 }]}
       >
         {segments}
       </ScrollView>
@@ -99,15 +123,14 @@ export function SegmentedControl<T extends string>({
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    padding: 4,
-    gap: 4,
   },
   segment: {
     height: 38,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  segmentScrollable: {
-    minWidth: 86,
+  pillSegment: {
+    minWidth: 80,
+    height: 38,
   },
 });

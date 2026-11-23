@@ -49,7 +49,14 @@ export default function TrendingScreen() {
         keyExtractor={(item) => item.id}
         ListHeaderComponent={
           <View style={{ paddingBottom: theme.spacing.sm }}>
-            <SegmentedControl options={SORT_OPTIONS} value={sort} onChange={setSort} scrollable />
+            <SegmentedControl
+              options={SORT_OPTIONS}
+              value={sort}
+              onChange={setSort}
+              variant="pills"
+              scrollable
+              accessibilityLabel="Sort and filter trending requests"
+            />
           </View>
         }
         contentContainerStyle={{

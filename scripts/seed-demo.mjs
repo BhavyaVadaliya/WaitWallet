@@ -198,7 +198,7 @@ for (const [i, r] of REQUESTS.entries()) {
       blind_voting: r.blind,
       visibility: 'public',
       created_at: createdAt.toISOString(),
-      closes_at: new Date(createdAt.getTime() + 72 * 3600_000).toISOString(),
+      closes_at: new Date(Date.now() + 14 * 24 * 3600_000).toISOString(),
     })
     .select('id')
     .single();

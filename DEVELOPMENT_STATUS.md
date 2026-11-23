@@ -174,7 +174,7 @@ npx expo export -p android # Export Android Hermes bundle
 - **Primary Visual Specification**: 3 user-provided Gemini Option 28 reference specification screens (`media_1795417283236_434983f3.webp`, `media_1795417286024_50f08b18.webp`, `media_1795417289519_0a21d011.webp`).
 - **Default Theme**: Light mode by default with Cloud Mist `#F5F7FF` background, Pure White `#FFFFFF` card surfaces, and Deep Indigo `#1E1B4B` text.
 - **Strict Option 28 Action Color Rules**:
-  - **BUY = Vibrant Iris (`#6366F1`)** — *Not green*.
+  - **BUY = Vibrant Iris (`#6366F1`)** — _Not green_.
   - **WAIT = Soft Coral (`#F43F5E`)**.
   - **Successful / Completed Actions & Admin = Emerald (`#10B981`)**.
   - Primary interactive actions = Vibrant Iris (`#6366F1`).
@@ -189,7 +189,8 @@ npx expo export -p android # Export Android Hermes bundle
 ### Detailed Screen-by-Screen Redesign Coverage:
 
 #### Image 1: Discovery & Onboarding
-- **Splash Screen**: Deep Indigo branded background (`#1E1B4B`), vector `WaitWalletLogo` with white brand title, and tagline *"Think twice. Buy once."*
+
+- **Splash Screen**: Deep Indigo branded background (`#1E1B4B`), vector `WaitWalletLogo` with white brand title, and tagline _"Think twice. Buy once."_
 - **Welcome Screen**: Cloud Mist background, "Welcome" headline, BUY (Iris) and WAIT (Coral) pills, 3 highlight cards, and "Get Started" in Vibrant Iris.
 - **Onboarding 1 & 2**: 3 animated onboarding slides; slide 2 contains the InterePoll preview card displaying BUY 68% (Iris) vs WAIT 32% (Coral).
 - **Login & Sign Up**: Elevated rounded white cards (`elevation={1}`, radius 20), inputs with floating hints, and "Create Free Account" in Vibrant Iris.
@@ -199,6 +200,7 @@ npx expo export -p android # Export Android Hermes bundle
 - **Trending Requests**: Ranked list with bold Trending badges (`#1`, `#2`, `#3`, `#4`).
 
 #### Image 2: Creation, Requests & Squads
+
 - **Create Request — Step 1**: 3-step progress bar ("Step 1 of 3"), Product Name, Price with Currency dropdown, horizontal category chips, Urgency slider/selector, and "Next: Add Photos 📸" in Iris.
 - **Image Selection & Upload — Step 2**: Camera capture tile ("Capture 📷") + 6-slot photo grid with thumbnail preview, cover tag, remove badge `✕`, and dashed empty slots with `+`.
 - **Request Preview — Step 3**: "Review Your Request" card showing cover image, product title, price in Iris, key attributes (Category, Why I want it, Hold duration), voting window duration, blind voting toggle, visibility picker, and "Publish Request 🚀" in Iris.
@@ -211,6 +213,7 @@ npx expo export -p android # Export Android Hermes bundle
 - **Group Members, Roles & Invites**: "Manage" header with `Group` | `Roles` | `Invites` segmented tabs, "Copy invite link" button, and Admin in Emerald (`#10B981`).
 
 #### Image 3: Profile, History, Games & Utilities
+
 - **My Profile**: Avatar with highlighted border, quick navigation tabs (`My Requests`, `My Votes`, `Wishlist ❤️`), and profile stats row.
 - **Decision History**: Filter pills for `All`, `Purchased` (Iris), `Passed / Saved ⭐` (Coral), `Still Thinking`, and decision cards with vote tallies.
 - **Spending Insights**: Hero card in Vibrant Iris `#6366F1` ("$1,240 Estimated Avoided Spending 💰"), Iris & Coral stacked monthly bar chart.

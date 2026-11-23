@@ -49,7 +49,7 @@ export type Page<T> = {
 export type FeedScope = 'everyone' | 'following' | 'mine';
 
 export type FeedFilters = {
-  sort: 'recent' | 'trending' | 'closing' | 'priciest';
+  sort: 'recent' | 'trending' | 'closing' | 'priciest' | 'active' | 'budget';
   categoryId?: string | null;
   scope?: FeedScope;
   groupId?: string | null;

@@ -114,6 +114,13 @@ export async function fetchRequestPage(
   }
 
   switch (filters.sort) {
+    case 'active':
+      // Open for voting: status is open and closes_at is in the future
+      query = query
+        .eq('status', 'open')
+        .gt('closes_at', new Date().toISOString())
+        .order('created_at', { ascending: false });
+      break;
     case 'trending':
       // Approximates "hot": most-voted first, newest breaking ties.
       query = query
@@ -122,7 +129,14 @@ export async function fetchRequestPage(
         .order('created_at', { ascending: false });
       break;
     case 'closing':
-      query = query.eq('status', 'open').order('closes_at', { ascending: true });
+      query = query
+        .eq('status', 'open')
+        .gt('closes_at', new Date().toISOString())
+        .order('closes_at', { ascending: true });
+      break;
+    case 'budget':
+      // Items under 100 in price
+      query = query.lte('price', 100).order('created_at', { ascending: false });
       break;
     case 'priciest':
       query = query.order('price', { ascending: false });

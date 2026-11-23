@@ -26,7 +26,7 @@ export default function ExploreScreen() {
   const insets = useSafeAreaInsets();
   const viewerId = useUserId();
 
-  const [sort, setSort] = useState<SortOption>('trending');
+  const [sort, setSort] = useState<SortOption>('active');
   const [categoryId, setCategoryId] = useState<string | null>(null);
 
   const categories = useCategories();
@@ -139,7 +139,17 @@ export default function ExploreScreen() {
         </View>
       </View>
 
-      <SegmentedControl options={SORT_OPTIONS} value={sort} onChange={setSort} scrollable />
+      <View style={{ gap: theme.spacing.sm }}>
+        <Text variant="headline">⚡ Feed Filter</Text>
+        <SegmentedControl
+          options={SORT_OPTIONS}
+          value={sort}
+          onChange={setSort}
+          variant="pills"
+          scrollable
+          accessibilityLabel="Sort and filter the explore feed"
+        />
+      </View>
 
       {selectedCategory ? (
         <Text variant="subhead" tone="secondary">
