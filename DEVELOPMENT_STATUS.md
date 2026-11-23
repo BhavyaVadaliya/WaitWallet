@@ -229,8 +229,11 @@ npx expo export -p android # Export Android Hermes bundle
 # Build Android preview APK using EAS cloud builder:
 npm run build:apk
 
-# Check build status or download APK:
-npx eas-cli build:view 590d5c91-b468-4deb-840c-96865c8f036c
+# Check latest completed build status or download APK:
+npx eas-cli build:view 9cefd280-a8b2-4f68-8eab-82e213a5497f
+
+# Latest Standalone Android APK Download URL:
+# https://expo.dev/artifacts/eas/9kCvptPGEFQ8vE98LgxGJ7fxKGahHoMk0LXAzxP6nvM.apk
 
 # Install and test on physical Android device:
 adb install -r <path-to-downloaded-apk>
