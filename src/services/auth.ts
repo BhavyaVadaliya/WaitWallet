@@ -36,6 +36,22 @@ export async function signUp(params: {
 
   // A session means confirmation is switched off and we are already in.
   if (data.session) return { status: 'signedIn' };
+
+  // If the user was auto-confirmed by database trigger or provider setting,
+  // sign in immediately to skip the email wait screen.
+  try {
+    const { data: signInData, error: signInErr } = await getSupabase().auth.signInWithPassword({
+      email: params.email,
+      password: params.password,
+    });
+
+    if (!signInErr && signInData.session) {
+      return { status: 'signedIn' };
+    }
+  } catch {
+    // Fall back to confirmation screen if immediate sign-in is not permitted
+  }
+
   return { status: 'needsEmailConfirmation', email: params.email };
 }
 

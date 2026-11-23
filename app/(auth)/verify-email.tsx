@@ -65,6 +65,14 @@ export default function VerifyEmailScreen() {
         {status === 'error' && message ? <Banner tone="danger" emoji="⚠️" title={message} /> : null}
 
         <Button
+          label="I've confirmed — sign in"
+          variant="primary"
+          size="lg"
+          fullWidth
+          onPress={() => router.replace('/(auth)/sign-in')}
+        />
+
+        <Button
           label="Resend the email"
           variant="secondary"
           size="lg"
