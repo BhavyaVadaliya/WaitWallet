@@ -10,9 +10,13 @@ type EnvState =
   | { configured: true; supabaseUrl: string; supabaseAnonKey: string }
   | { configured: false; supabaseUrl: null; supabaseAnonKey: null; reason: string };
 
+const FALLBACK_SUPABASE_URL = 'https://hghwlfyfkyuackxxhpsk.supabase.co';
+const FALLBACK_SUPABASE_ANON_KEY =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnaHdsZnlma3l1YWNreHhocHNrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxNjQxOTIsImV4cCI6MjExMDc0MDE5Mn0.fxrijFD4TzkvWF9LMFd1U4_Jw87h_URik6HkUUGEiw4';
+
 function readEnv(): EnvState {
-  const url = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim();
-  const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim();
+  const url = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim() || FALLBACK_SUPABASE_URL;
+  const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim() || FALLBACK_SUPABASE_ANON_KEY;
 
   if (!url || !key) {
     return {

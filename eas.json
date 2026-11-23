@@ -13,7 +13,10 @@
         "gradleCommand": ":app:assembleDebug"
       },
       "env": {
-        "EXPO_PUBLIC_ENV": "development"
+        "EXPO_PUBLIC_ENV": "development",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://hghwlfyfkyuackxxhpsk.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnaHdsZnlma3l1YWNreHhocHNrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxNjQxOTIsImV4cCI6MjExMDc0MDE5Mn0.fxrijFD4TzkvWF9LMFd1U4_Jw87h_URik6HkUUGEiw4",
+        "EXPO_PUBLIC_APP_URL": "https://waitwallet.example.com"
       }
     },
     "preview": {
@@ -26,7 +29,10 @@
         "simulator": true
       },
       "env": {
-        "EXPO_PUBLIC_ENV": "preview"
+        "EXPO_PUBLIC_ENV": "preview",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://hghwlfyfkyuackxxhpsk.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnaHdsZnlma3l1YWNreHhocHNrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxNjQxOTIsImV4cCI6MjExMDc0MDE5Mn0.fxrijFD4TzkvWF9LMFd1U4_Jw87h_URik6HkUUGEiw4",
+        "EXPO_PUBLIC_APP_URL": "https://waitwallet.example.com"
       }
     },
     "production": {
@@ -37,7 +43,10 @@
         "buildType": "app-bundle"
       },
       "env": {
-        "EXPO_PUBLIC_ENV": "production"
+        "EXPO_PUBLIC_ENV": "production",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://hghwlfyfkyuackxxhpsk.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnaHdsZnlma3l1YWNreHhocHNrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxNjQxOTIsImV4cCI6MjExMDc0MDE5Mn0.fxrijFD4TzkvWF9LMFd1U4_Jw87h_URik6HkUUGEiw4",
+        "EXPO_PUBLIC_APP_URL": "https://waitwallet.example.com"
       }
     }
   },

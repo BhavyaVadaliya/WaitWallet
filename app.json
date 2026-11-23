@@ -20,7 +20,7 @@
     "android": {
       "package": "com.waitwallet.app",
       "adaptiveIcon": {
-        "backgroundColor": "#151C2B",
+        "backgroundColor": "#1E1B4B",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -46,12 +46,12 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F7F8FC",
+          "backgroundColor": "#1E1B4B",
           "image": "./assets/splash-icon.png",
           "imageWidth": 180,
           "resizeMode": "contain",
           "dark": {
-            "backgroundColor": "#0F1420",
+            "backgroundColor": "#1E1B4B",
             "image": "./assets/splash-icon.png"
           }
         }
@@ -66,7 +66,7 @@
       [
         "expo-notifications",
         {
-          "color": "#269A68",
+          "color": "#6366F1",
           "defaultChannel": "default"
         }
       ]
